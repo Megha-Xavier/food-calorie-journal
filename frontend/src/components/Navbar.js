@@ -20,8 +20,9 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link href="/" className="brand">
-          🥗 Food Journal
+        <Link href="/" className="brand" aria-label="NutriTrack home">
+          <span className="brand-mark" aria-hidden="true">N</span>
+          <span className="brand-text">NutriTrack</span>
         </Link>
 
         <nav className="nav-links">
@@ -36,7 +37,7 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <span className="muted small">Hi, {user.name}</span>
+              <span className="muted small nav-user">Hi, {user.name}</span>
               <button className="btn btn-small" onClick={logout}>
                 Logout
               </button>

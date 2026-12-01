@@ -4,8 +4,8 @@ import { AuthProvider } from "@/components/AuthProvider";
 import Navbar from "@/components/Navbar";
 
 export const metadata = {
-  title: "Food & Calorie Journal",
-  description: "Track your daily food, calories and nutrients",
+  title: "NutriTrack | Food & Calorie Journal",
+  description: "Track daily meals, calories, macros, goals and nutrition insights",
 };
 
 export default function RootLayout({ children }) {

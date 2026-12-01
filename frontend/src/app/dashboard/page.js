@@ -115,10 +115,7 @@ function DashboardContent() {
                 Protein goal ({goals.daily_protein} g) met:{" "}
                 {data.progress.protein_goal_days_met} /{" "}
                 {data.progress.days_logged} logged days.
-                {/* Calorie goal met = aa
-                ദിവസം {goals.daily_calories} kcal-ilekku koodiyilla. */}
-                Calorie goal met = You haven't reached your daily calorie goal
-                of ${goals.daily_calories} kcal.;
+                Calorie goal of {goals.daily_calories} kcal met on {data.progress.calories_goal_days_met} logged {data.progress.calories_goal_days_met === 1 ? "day" : "days"}.
               </p>
             ) : (
               <p className="muted small">
