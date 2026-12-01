@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pymongo
+pydantic-settings
+pydantic[email]
+bcrypt
+PyJWT
+
+
+
+
+
+httpx
