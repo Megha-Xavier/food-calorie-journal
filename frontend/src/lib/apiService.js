@@ -59,8 +59,9 @@ async function request(
   { params, body, auth = true, timeout = DEFAULT_TIMEOUT_MS } = {},
 ) {
   const headers = { Accept: "application/json" };
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
 
-  if (body !== undefined) {
+  if (body !== undefined && !isFormData) {
     headers["Content-Type"] = "application/json";
   }
 
@@ -80,7 +81,8 @@ async function request(
     response = await fetch(buildUrl(path, params), {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body:
+        body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
       signal: controller.signal,
     });
   } catch (error) {

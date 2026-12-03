@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     AI_PROVIDER: str = "ollama"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_VISION_MODEL: str = "gemma3:latest"
     AI_TIMEOUT_SECONDS: int = 120
     AI_RATE_LIMIT_PER_HOUR: int = 30
 

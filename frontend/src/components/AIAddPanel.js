@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { formatDisplayDate } from "@/lib/dateUtils";
 import { MEALS } from "@/lib/constants";
@@ -8,6 +8,8 @@ import { aiService } from "@/services/aiService";
 
 const MIN_LENGTH = 3;
 const MAX_LENGTH = 300;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const NUMBER_FIELDS = [
   { name: "calories", label: "Calories (kcal)", max: 10000 },
@@ -92,6 +94,8 @@ function buildPayloadItems(rows) {
 export default function AIAddPanel({ entryDate, onSaved, onCancel }) {
   const [step, setStep] = useState("input");
   const [description, setDescription] = useState("");
+  const [image, setImage] = useState(null);
+  const imageInputRef = useRef(null);
   const [mealType, setMealType] = useState(() => guessMeal());
   const [rows, setRows] = useState([]);
   const [notes, setNotes] = useState("");
@@ -115,11 +119,35 @@ export default function AIAddPanel({ entryDate, onSaved, onCancel }) {
     setErrorStatus(status);
   }
 
+  function handleImageChange(event) {
+    const file = event.target.files?.[0] ?? null;
+    if (!file) {
+      setImage(null);
+      return;
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setImage(null);
+      event.target.value = "";
+      showError("Upload a JPEG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setImage(null);
+      event.target.value = "";
+      showError("Image must be 5 MB or smaller.");
+      return;
+    }
+
+    setImage(file);
+    showError("");
+  }
+
   async function handleAnalyze(event) {
     event.preventDefault();
     const text = description.trim();
 
-    if (text.length < MIN_LENGTH) {
+    if (!image && text.length < MIN_LENGTH) {
       showError(`Description kurachathu ${MIN_LENGTH} characters venam`);
       return;
     }
@@ -128,7 +156,9 @@ export default function AIAddPanel({ entryDate, onSaved, onCancel }) {
     setElapsed(0);
     setAnalyzing(true);
     try {
-      const result = await aiService.analyze(text);
+      const result = image
+        ? await aiService.analyzeInput({ description: text, image })
+        : await aiService.analyze(text);
       setRows(result.items.map(toRow));
       setNotes(result.notes);
       setStep("review");
@@ -201,11 +231,40 @@ export default function AIAddPanel({ entryDate, onSaved, onCancel }) {
             placeholder="e.g. 2 idli and 1 bowl sambar"
             maxLength={MAX_LENGTH}
             disabled={analyzing}
-            required
           />
           <span className="muted small">
             {description.length} / {MAX_LENGTH}
           </span>
+        </label>
+
+        <label className="field">
+          Food image (optional)
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleImageChange}
+            disabled={analyzing}
+          />
+          <span className="muted small">
+            JPEG, PNG, or WebP; maximum 5 MB. Use an image, text, or both.
+          </span>
+          {image && (
+            <span className="small">
+              {image.name}{" "}
+              <button
+                type="button"
+                className="btn btn-small"
+                onClick={() => {
+                  setImage(null);
+                  if (imageInputRef.current) imageInputRef.current.value = "";
+                }}
+                disabled={analyzing}
+              >
+                Remove image
+              </button>
+            </span>
+          )}
         </label>
 
         <label className="field">

@@ -348,7 +348,8 @@ function JournalContent() {
 
       <div className="toolbar">
         <button className="btn btn-primary" onClick={openAI} disabled={showAI}>
-          ✨ AI Add
+          {/* ✨ AI Add */}
+          AI Add
         </button>
       </div>
 

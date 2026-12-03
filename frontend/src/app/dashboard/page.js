@@ -8,6 +8,8 @@ import TrendChart from "@/components/charts/TrendChart";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { addDays, todayLocal } from "@/lib/dateUtils";
 import { dashboardService } from "@/services/dashboardService";
+import StreakBadge from "@/components/StreakBadge";
+import WaterTracker from "@/components/WaterTracker";
 
 const RANGES = [7, 14, 30];
 
@@ -114,8 +116,10 @@ function DashboardContent() {
               <p className="muted small">
                 Protein goal ({goals.daily_protein} g) met:{" "}
                 {data.progress.protein_goal_days_met} /{" "}
-                {data.progress.days_logged} logged days.
-                Calorie goal of {goals.daily_calories} kcal met on {data.progress.calories_goal_days_met} logged {data.progress.calories_goal_days_met === 1 ? "day" : "days"}.
+                {data.progress.days_logged} logged days. Calorie goal of{" "}
+                {goals.daily_calories} kcal met on{" "}
+                {data.progress.calories_goal_days_met} logged{" "}
+                {data.progress.calories_goal_days_met === 1 ? "day" : "days"}.
               </p>
             ) : (
               <p className="muted small">
@@ -159,6 +163,17 @@ function DashboardContent() {
           </div>
         </div>
       )}
+      <div
+        style={{
+          display: "grid",
+          gap: 12,
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          margin: "12px 0",
+        }}
+      >
+        <StreakBadge />
+        <WaterTracker />
+      </div>
     </div>
   );
 }

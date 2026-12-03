@@ -35,3 +35,9 @@ export function formatShortDate(dateString) {
     month: "short",
   });
 }
+export function localDate(offset = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+}

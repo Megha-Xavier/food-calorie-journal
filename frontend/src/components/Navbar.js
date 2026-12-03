@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/history", label: "History" },
 
   { href: "/goals", label: "Goals" },
+  // { href: "/weight", label: "Weight" },
 ];
 
 export default function Navbar() {
@@ -21,7 +22,9 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <Link href="/" className="brand" aria-label="NutriTrack home">
-          <span className="brand-mark" aria-hidden="true">N</span>
+          <span className="brand-mark" aria-hidden="true">
+            N
+          </span>
           <span className="brand-text">NutriTrack</span>
         </Link>
 

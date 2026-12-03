@@ -6,7 +6,7 @@ pydantic[email]
 bcrypt
 PyJWT
 
-
+python-multipart
 
 
 

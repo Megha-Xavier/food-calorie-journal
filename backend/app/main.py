@@ -44,8 +44,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.db.mongodb import close_mongo_connection, connect_to_mongo
 from app.routers import ai, auth, dashboard, foods, goals, health, summary
-
-
+from app.routers import weight, water, streak
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await connect_to_mongo()
@@ -70,7 +69,9 @@ app.include_router(goals.router, prefix="/api/v1")
 app.include_router(summary.router, prefix="/api/v1")
 app.include_router(dashboard.router, prefix="/api/v1")
 app.include_router(ai.router, prefix="/api/v1")
-
+app.include_router(weight.router, prefix="/api/v1")
+app.include_router(water.router, prefix="/api/v1")
+app.include_router(streak.router, prefix="/api/v1")
 
 @app.get("/")
 async def root():
